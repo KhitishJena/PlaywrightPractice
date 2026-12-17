@@ -6,9 +6,9 @@ test('Browser Fixture Context Playwright Test', async ({browser})=>
     const context = await browser.newContext();
     const page = await context.newPage();
 
-    const userName = page.locator('input#username');
-    const passWord = page.locator('input#password');
-    const signInBtn = page.locator("#signInBtn");
+    const userName = page.locator('input#username');                 //NOTES: here await is not used as we are not waiting for the element to be visible or present in the DOM, 
+    const passWord = page.locator('input#password');                 //we are just creating a locator for the element and then using it to perform actions on it.
+    const signInBtn = page.locator("#signInBtn");                    //await is used when we are performing actions on the element like click, fill, etc. which requires the element to be present in the DOM.
     const cardTitles = page.locator(".card-body .card-title a");
     
     await page.goto("https://rahulshettyacademy.com/loginpagePractise/");
@@ -24,7 +24,7 @@ test('Browser Fixture Context Playwright Test', async ({browser})=>
     await userName.fill("");
     await userName.fill("rahulshettyacademy");
     await passWord.fill("");
-    await passWord.fill("learning");
+    await passWord.fill("Learning@830$3mK2");
     await signInBtn.click();
 
     //console.log(await cardTitles.nth(0).textContent());
@@ -48,7 +48,7 @@ test('UI Test practice page', async ({page})=>
     await page.goto("https://rahulshettyacademy.com/loginpagePractise/");
 
     await userName.fill("rahulshettyacademy");
-    await passWord.fill("learning");
+    await passWord.fill("Learning@830$3mK2");
     console.log("Before Check if the radio Button is checked or not: ",await page.locator(".customradio").nth(1).isChecked());
     await page.locator(".customradio").nth(1).click();
     await page.locator("#okayBtn").click();
@@ -70,7 +70,7 @@ test('UI Test practice page', async ({page})=>
     await console.log("************");
 
     const blinkText = page.locator("a[target='_blank']");
-    await expect(blinkText).toHaveAttribute("class","blinkingText");
+    await expect(blinkText.first()).toHaveAttribute("class","blinkingText");
 
 });
 
@@ -99,7 +99,7 @@ test("Child window Handling", async({browser})=>
     await userName.fill(userId);
     //inputValue() helps in grabbing the value that is entered by user and not attached to the DOM
     console.log("The entered userId is:- ",await userName.inputValue());
-    await passWord.fill("learning")
+    await passWord.fill("learning");
     await signInBtn.click();
 
     //await page.pause();
