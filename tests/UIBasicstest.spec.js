@@ -79,7 +79,7 @@ test("Child window Handling", async({browser})=>
     const context = await browser.newContext();
     const page = await context.newPage();
     await page.goto("https://rahulshettyacademy.com/loginpagePractise/");
-    const blinkText = page.locator("a[target='_blank']");
+    const blinkText = page.locator("a[target='_blank']").first();
 
     const [newPage] = await Promise.all(
     [context.waitForEvent("page"),
@@ -99,7 +99,7 @@ test("Child window Handling", async({browser})=>
     await userName.fill(userId);
     //inputValue() helps in grabbing the value that is entered by user and not attached to the DOM
     console.log("The entered userId is:- ",await userName.inputValue());
-    await passWord.fill("learning");
+    await passWord.fill("Learning@830$3mK2");
     await signInBtn.click();
 
     //await page.pause();
